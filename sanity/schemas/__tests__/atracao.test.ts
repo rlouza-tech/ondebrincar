@@ -349,3 +349,13 @@ describe("atracao schema — origem da idade recomendada (US-A126)", () => {
     ]);
   });
 });
+
+describe("atracao schema — link de compra no topo (US-O41)", () => {
+  it("link_compra fica entre nome e slug", () => {
+    expect(atracao.fields.slice(0, 3).map((f) => f.name)).toEqual([
+      "nome",
+      "link_compra",
+      "slug",
+    ]);
+  });
+});
