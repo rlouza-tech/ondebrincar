@@ -321,6 +321,16 @@ export const atracao = defineType({
         "Último dia de eventos com programação contínua em vários dias seguidos (ex.: colônia de férias de 6 a 10/jul). Opcional — quando ausente, o sistema usa só proxima_data (US-S37).",
     }),
     defineField({
+      name: "datas_lidas_em",
+      title: "Datas lidas pelo Guardião em",
+      type: "datetime",
+      readOnly: true,
+      description:
+        "Rascunho automático: confira as datas na fonte antes de publicar. Vazio quando as datas nunca vieram do Guardião (US-A159).",
+      // Só aparece quando o Guardião preencheu.
+      hidden: ({ document }) => !document?.datas_lidas_em,
+    }),
+    defineField({
       name: "descricao",
       title: "Descrição",
       type: "text",

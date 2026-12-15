@@ -7,6 +7,12 @@ Formato: [Unreleased] / [Sprint X] — adicionado, corrigido, mudado.
 
 ## [Unreleased]
 
+### Sprint 26
+
+#### US-A159 — Campo `datas_lidas_em` na ficha
+
+- Studio: campo somente leitura "Datas lidas pelo Guardião em", visível quando o Guardião (repo dos Agentes) grava uma faixa de datas em rascunho.
+
 ### Sprint 19
 
 #### US-S75 — Destaque de reasons de conteúdo sensível no quality-gate para revisão manual
