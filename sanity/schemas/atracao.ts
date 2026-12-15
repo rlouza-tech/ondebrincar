@@ -49,6 +49,13 @@ export const atracao = defineType({
       validation: (Rule) => Rule.required().min(3).max(120),
     }),
     defineField({
+      name: "link_compra",
+      title: "Link de compra",
+      type: "url",
+      description: "Link de ingresso ou site oficial do local. Ex.: sympla.com/evento ou rio.rj.gov.br/parque. Deixar vazio se não houver.",
+      validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }),
+    }),
+    defineField({
       name: "slug",
       title: "Slug",
       type: "slug",
@@ -182,13 +189,6 @@ export const atracao = defineType({
       description:
         "Marcar quando há múltiplas faixas de preço (lotes, early bird, meia/inteira). Exibe 'A partir de R$X' no site.",
       initialValue: false,
-    }),
-    defineField({
-      name: "link_compra",
-      title: "Link de compra",
-      type: "url",
-      description: "Link de ingresso ou site oficial do local. Ex.: sympla.com/evento ou rio.rj.gov.br/parque. Deixar vazio se não houver.",
-      validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }),
     }),
     defineField({
       name: "origem",
