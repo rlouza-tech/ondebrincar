@@ -1,9 +1,15 @@
 import type { MetadataRoute } from "next";
 
-// Crawlers de treino de IA e de índice de SEO: consomem CPU na Vercel e não
-// trazem visita. OAI-SearchBot, meta-webindexer e facebookexternalhit seguem
-// liberados pela regra "*".
-const CRAWLERS_BLOQUEADOS = ["GPTBot", "meta-externalagent", "MJ12bot"];
+// Crawlers de IA e de índice de SEO que consomem CPU na Vercel sem retorno que
+// justifique. OAI-SearchBot segue liberado pela regra "*", assim como
+// facebookexternalhit, que monta a pré-visualização de links e não pode ser
+// bloqueado.
+const CRAWLERS_BLOQUEADOS = [
+  "GPTBot",
+  "meta-externalagent",
+  "meta-webindexer",
+  "MJ12bot",
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {
