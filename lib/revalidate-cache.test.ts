@@ -12,9 +12,10 @@ import { getAllAtracoes, getAtracaoBySlug } from "./atracoes";
 import { getRecomendacoes } from "./recomendacoes";
 import type { Atracao } from "./sanity/types";
 
-const OPCAO = { next: { revalidate: 60 } };
+const OPCAO_HOME = { next: { revalidate: 60 } };
+const OPCAO_FICHA = { next: { revalidate: 3600 } };
 
-describe("revalidate de 60 s na home e na ficha, com recomendações explícitas (US-O34)", () => {
+describe("prazo de cache: 60 s na home (US-O34), 1 hora na ficha (US-O42)", () => {
   beforeEach(() => {
     mockFetch.mockReset();
     mockFetch.mockResolvedValue([]);
@@ -22,16 +23,16 @@ describe("revalidate de 60 s na home e na ficha, com recomendações explícitas
 
   it("catálogo da home lê com 60 s", async () => {
     await getAllAtracoes();
-    expect(mockFetch.mock.calls[0][2]).toEqual(OPCAO);
+    expect(mockFetch.mock.calls[0][2]).toEqual(OPCAO_HOME);
   });
 
-  it("ficha por slug lê com 60 s", async () => {
+  it("ficha por slug lê com 1 hora", async () => {
     mockFetch.mockResolvedValue(null);
     await getAtracaoBySlug("qualquer-slug");
-    expect(mockFetch.mock.calls[0][2]).toEqual(OPCAO);
+    expect(mockFetch.mock.calls[0][2]).toEqual(OPCAO_FICHA);
   });
 
-  it("recomendações da ficha leem com 60 s", async () => {
+  it("recomendações da ficha leem com 1 hora", async () => {
     await getRecomendacoes({
       slug: "x",
       categoria: "teatro",
@@ -40,7 +41,7 @@ describe("revalidate de 60 s na home e na ficha, com recomendações explícitas
     } as unknown as Atracao);
     expect(mockFetch).toHaveBeenCalled();
     for (const chamada of mockFetch.mock.calls) {
-      expect(chamada[2]).toEqual(OPCAO);
+      expect(chamada[2]).toEqual(OPCAO_FICHA);
     }
   });
 });

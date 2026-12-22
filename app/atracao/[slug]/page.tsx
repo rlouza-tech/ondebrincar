@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AtracaoDetailActions } from "@/components/AtracaoDetailActions";
 import { AttractionDetailTracker } from "@/components/AttractionDetailTracker";
@@ -12,6 +11,7 @@ import { OutboundLink } from "@/components/OutboundLink";
 import { RecommendationRing } from "@/components/RecommendationRing";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { VoltarParaLista } from "@/components/VoltarParaLista";
 import { buttonClassName } from "@/components/Button";
 import {
   formatFaixaEtaria,
@@ -25,8 +25,10 @@ import { getRecomendacoes } from "@/lib/recomendacoes";
 
 interface AtracaoPageProps {
   params: { slug: string };
-  searchParams?: { ref?: string };
 }
+
+// US-O42: cache de 1 hora na ficha (ADR 2026-12-22).
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   const slugs = await getAtracaoSlugs();
@@ -159,7 +161,7 @@ function buildJsonLd(atracao: Awaited<ReturnType<typeof getAtracaoBySlug>>) {
   };
 }
 
-export default async function AtracaoPage({ params, searchParams }: AtracaoPageProps) {
+export default async function AtracaoPage({ params }: AtracaoPageProps) {
   const atracao = await getAtracaoBySlug(params.slug);
 
   if (!atracao) {
@@ -167,7 +169,6 @@ export default async function AtracaoPage({ params, searchParams }: AtracaoPageP
   }
 
   const jsonLd = buildJsonLd(atracao);
-  const backHref = searchParams?.ref ? `/?${decodeURIComponent(searchParams.ref)}` : "/";
   const recomendacoes = await getRecomendacoes(atracao);
 
   return (
@@ -178,12 +179,7 @@ export default async function AtracaoPage({ params, searchParams }: AtracaoPageP
       <main className="mx-auto max-w-screen-lg px-4 pb-44 pt-8 sm:px-6 sm:pt-10 lg:max-w-[1240px] lg:pb-10 lg:px-8">
         <div className="lg:flex lg:items-start lg:gap-10">
           <div className="min-w-0 lg:flex-1">
-            <Link
-              href={backHref}
-              className="mb-6 inline-block text-sm font-medium text-secondary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              ← Voltar para a lista
-            </Link>
+            <VoltarParaLista />
 
             <article className="grid gap-8 lg:grid-cols-2 lg:gap-10">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-primary/5">
