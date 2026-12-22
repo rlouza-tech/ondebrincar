@@ -120,7 +120,7 @@ export async function getAtracaoBySlug(slug: string): Promise<Atracao | undefine
       const document = await sanityClient.fetch<SanityAtracaoDocument | null>(
         atracaoBySlug,
         { slug },
-        { next: { revalidate: 60 } },
+        { next: { revalidate: 3600 } },
       );
 
       if (document) {
@@ -140,7 +140,7 @@ export async function getAtracaoSlugs(): Promise<string[]> {
       const slugs = await sanityClient.fetch<{ slug: string }[]>(
         todosSlugs,
         {},
-        { next: { revalidate: 60 } },
+        { next: { revalidate: 3600 } },
       );
 
       if (slugs.length > 0) {
